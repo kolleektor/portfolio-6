@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Экран сотрудников — Кондитория</title>
+  <meta name="theme-color" content="#FFFBF7">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/barista.css">
+</head>
+<body class="barista-body">
+  <a class="skip-link" href="#baristaMain">Перейти к заказам</a>
+
+  <!-- ═══════════ ЭКРАН ВХОДА ПО PIN ═══════════ -->
+  <section class="login" id="loginScreen" aria-labelledby="loginTitle">
+    <div class="login__decor" aria-hidden="true">
+      <span class="login__circle login__circle--one"></span>
+      <span class="login__circle login__circle--two"></span>
+      <span class="login__watermark">Кондитория</span>
+      <svg class="login__dessert" viewBox="0 0 220 220" fill="none">
+        <ellipse cx="110" cy="190" rx="82" ry="9" fill="#2D1E1B" opacity=".14"/>
+        <path d="M42 122h136l-8 50c-2 14-15 22-30 22H80c-15 0-28-8-30-22l-8-50Z" fill="#FFF6EE"/>
+        <path d="M42 122h136l-3 18c-13 8-29 11-65 11s-52-3-65-11l-3-18Z" fill="#E8A598"/>
+        <path d="M66 136c12 5 28 7 44 7s32-2 44-7" stroke="#F9D3CB" stroke-width="4" stroke-linecap="round"/>
+        <path d="M74 106c0-24 16-42 36-42s36 18 36 42H74Z" fill="#F8D3CB"/>
+        <ellipse cx="110" cy="106" rx="36" ry="9" fill="#FDEDE8"/>
+        <path d="M110 96c7-10 21-8 21 5 0 11-11 19-21 27-10-8-21-16-21-27 0-13 14-15 21-5Z" fill="#D5534F"/>
+        <path d="M102 86c2-4 6-6 8-10 2 4 6 6 8 10" stroke="#6F8A5B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M166 62c1.8 5 3.8 7 8.8 8.8-5 1.8-7 3.8-8.8 8.8-1.8-5-3.8-7-8.8-8.8 5-1.8 7-3.8 8.8-8.8Z" fill="#C98A5B"/>
+        <circle cx="48" cy="76" r="5" fill="#C98A5B" opacity=".65"/>
+      </svg>
+    </div>
+
+    <div class="login__card" id="loginCard">
+      <a class="logo" href="./index.html" aria-label="Кондитория — на главную">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <rect x="1" y="1" width="42" height="42" rx="14" fill="#F4D3CB"/>
+            <path d="M14.5 33h15" stroke="#2D1E1B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 22.5c0-4.3 2.7-7.5 6-7.5s6 3.2 6 7.5" fill="#FFFBF7" stroke="#2D1E1B" stroke-width="2"/>
+            <path d="M14.6 25h14.8v3.2c0 2.4-2.3 4.3-5.1 4.3h-4.6c-2.8 0-5.1-1.9-5.1-4.3V25Z" fill="#2D1E1B"/>
+            <path d="M22 15v-3" stroke="#2D1E1B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="22" cy="10.6" r="2" fill="#C98A5B"/>
+            <path d="M34 13.5l1.1 2.8 2.8 1.1-2.8 1.1-1.1 2.8-1.1-2.8-2.8-1.1 2.8-1.1 1.1-2.8Z" fill="#C98A5B"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__name">Кондитория</span>
+          <span class="logo__tag">кафе-кондитерская · Ачинск</span>
+        </span>
+      </a>
+
+      <p class="eyebrow">Экран сотрудников</p>
+      <h1 id="loginTitle">Вход в смену</h1>
+      <p class="login__lead">Введите PIN-код, чтобы открыть экран заказов кафе-кондитерской.</p>
+
+      <form class="login__form" id="loginForm" novalidate>
+        <label for="pinInput">PIN-код</label>
+        <div class="login__pin-wrap">
+          <input id="pinInput" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••" required aria-describedby="loginError">
+        </div>
+        <p class="login__error" id="loginError" role="alert" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit" id="loginSubmit">
+          <span>Войти</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <p class="login__note">Доступ только для сотрудников кафе-кондитерской «Кондитория».</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ РАБОЧИЙ ЭКРАН ═══════════ -->
+  <div class="barista-app" id="baristaApp" hidden>
+    <!-- Панель проверки: видна, пока заказы хранятся в этом браузере -->
+    <div class="service-bar" id="demoBanner" hidden>
+      <div class="service-bar__inner">
+        <span class="service-bar__label">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8.5h14v10.2a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 18.7V8.5Zm-1-3.5h16v3.5H4V5Zm7 7h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Проверка заказов
+        </span>
+        <div class="service-bar__actions">
+          <button class="service-btn service-btn--primary" type="button" id="demoCreateOrder">Создать тестовый заказ</button>
+          <button class="service-btn" type="button" id="demoClearOrders">Очистить заказы</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="topbar__brand">
+          <a class="logo" href="./index.html" title="Открыть сайт кафе-кондитерской">
+            <span class="logo__mark" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none">
+                <rect x="1" y="1" width="42" height="42" rx="14" fill="#F4D3CB"/>
+                <path d="M14.5 33h15" stroke="#2D1E1B" stroke-width="2" stroke-linecap="round"/>
+                <path d="M16 22.5c0-4.3 2.7-7.5 6-7.5s6 3.2 6 7.5" fill="#FFFBF7" stroke="#2D1E1B" stroke-width="2"/>
+                <path d="M14.6 25h14.8v3.2c0 2.4-2.3 4.3-5.1 4.3h-4.6c-2.8 0-5.1-1.9-5.1-4.3V25Z" fill="#2D1E1B"/>
+                <path d="M22 15v-3" stroke="#2D1E1B" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="22" cy="10.6" r="2" fill="#C98A5B"/>
+                <path d="M34 13.5l1.1 2.8 2.8 1.1-2.8 1.1-1.1 2.8-1.1-2.8-2.8-1.1 2.8-1.1 1.1-2.8Z" fill="#C98A5B"/>
+              </svg>
+            </span>
+            <span class="logo__text">
+              <span class="logo__name">Кондитория</span>
+              <span class="logo__tag">кафе-кондитерская · Ачинск</span>
+            </span>
+          </a>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <span class="topbar__role">Смена</span>
+        </div>
+
+        <div class="topbar__status">
+          <span class="connection" id="connectionStatus" data-state="connecting">
+            <span class="connection__dot" aria-hidden="true"></span>
+            <span id="connectionText">Подключение…</span>
+          </span>
+          <span class="clock" id="baristaClock" aria-hidden="true"></span>
+        </div>
+
+        <div class="topbar__actions">
+          <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.3 7.2-2.3 7.2h16.6S18 14.5 18 8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M10 19.2a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span id="soundToggleText">Включить звук уведомлений</span>
+          </button>
+          <a class="icon-btn topbar__site-link" href="./index.html" aria-label="Открыть сайт кафе-кондитерской" title="Открыть сайт">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn btn--ghost btn--sm logout-btn" id="logoutBtn" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="board" id="baristaMain">
+      <div class="board__head">
+        <div class="board__intro">
+          <p class="eyebrow" id="boardDate">Смена</p>
+          <h1>Заказы гостей</h1>
+          <p class="board__sub">Кондитория · г. Ачинск, 3-й микрорайон, 9 · ежедневно до 19:00</p>
+        </div>
+        <div class="board__stats" aria-label="Сводка по заказам">
+          <div class="stat stat--new">
+            <span class="stat__value" id="statNew">0</span>
+            <span class="stat__label">новых</span>
+          </div>
+          <div class="stat stat--progress">
+            <span class="stat__value" id="statInProgress">0</span>
+            <span class="stat__label">в работе</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value" id="statDone">0</span>
+            <span class="stat__label">в архиве</span>
+          </div>
+          <div class="stat stat--wide">
+            <span class="stat__value" id="statActiveSum">0 ₽</span>
+            <span class="stat__label">сумма активных</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connection-error" id="connectionError" role="alert" hidden></div>
+
+      <div class="board__columns">
+        <section class="column" aria-labelledby="newColumnTitle">
+          <header class="column__head">
+            <div class="column__title-wrap">
+              <span class="column__dot column__dot--new" aria-hidden="true"></span>
+              <h2 id="newColumnTitle">Новые</h2>
+              <span class="column__count" id="newCount">0</span>
+            </div>
+            <span class="column__hint">Только что с сайта</span>
+          </header>
+          <div class="orders" id="newOrders"></div>
+          <div class="column__empty" id="newEmpty">
+            <span class="column__empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 8.5h15l-1.5 11h-12l-1.5-11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5M9.5 13c.7 2.7 4.3 2.7 5 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <strong>Пока нет новых заказов</strong>
+            <span>Как только гость оформит предзаказ на сайте, он появится здесь со звуковым сигналом.</span>
+          </div>
+        </section>
+
+        <section class="column" aria-labelledby="progressColumnTitle">
+          <header class="column__head">
+            <div class="column__title-wrap">
+              <span class="column__dot column__dot--progress" aria-hidden="true"></span>
+              <h2 id="progressColumnTitle">Приняты в работу</h2>
+              <span class="column__count" id="progressCount">0</span>
+            </div>
+            <span class="column__hint">Собираем сейчас</span>
+          </header>
+          <div class="orders" id="progressOrders"></div>
+          <div class="column__empty" id="progressEmpty">
+            <span class="column__empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.3V12l3.2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <strong>В работе пока пусто</strong>
+            <span>Нажмите «Принят в работу» на новом заказе — он переместится в эту колонку.</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="archive" aria-labelledby="archiveTitle">
+        <button class="archive__toggle" id="archiveToggle" type="button" aria-expanded="false" aria-controls="archiveBody">
+          <span class="archive__title">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8.5h14v10.2a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 18.7V8.5Zm-1-4h16v4H4v-4Zm7 7.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="archiveTitle">Собраны и выданы</span>
+            <span class="archive__count" id="archiveCount">0</span>
+          </span>
+          <span class="archive__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6.5 9.5 5.5 5.5 5.5-5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <div class="archive__body" id="archiveBody" hidden>
+          <div class="orders orders--archive" id="archiveOrders"></div>
+          <p class="archive__empty" id="archiveEmpty">Архив пока пуст — собранные и выданные заказы появятся здесь.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toasts" id="baristaToasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="./js/barista.js"></script>
+</body>
+</html>
